@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>報佳音點歌台</title>
+    <title>基督教聯合醫院平安夜報佳音</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -17,6 +17,7 @@
             color: #f6e05e;
             font-size: 24px;
             margin-bottom: 10px;
+            line-height: 1.4;
         }
         p {
             font-size: 14px;
@@ -36,7 +37,7 @@
             border: 2px solid #f6e05e;
             border-radius: 12px;
             padding: 18px 20px;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: bold;
             cursor: pointer;
             text-align: left;
@@ -44,6 +45,7 @@
             justify-content: space-between;
             align-items: center;
             transition: background-color 0.2s;
+            text-decoration: none;
         }
         .btn.playing {
             background-color: #f6e05e;
@@ -55,6 +57,13 @@
             justify-content: center;
             margin-top: 10px;
         }
+        .pdf-btn {
+            background-color: #2b6cb0;
+            border-color: #63b3ed;
+            justify-content: center;
+            margin-top: 15px;
+            font-size: 18px;
+        }
         #now-playing {
             margin-top: 20px;
             font-size: 16px;
@@ -65,29 +74,30 @@
 </head>
 <body>
 
-    <h1>🎄 聖誕報佳音點歌台</h1>
+    <h1>🎄 基督教聯合醫院<br>平安夜報佳音</h1>
     <p>點擊歌名即可立即播放（再按一次停止）</p>
 
     <div class="song-list">
-        <button class="btn" onclick="toggleSong('song1.mp3', '1. 聖誕願望及歡呼高唱（付經文）', this)">
-            <span>1. 聖誕願望及歡呼高唱（付經文）</span> <span>▶️</span>
+        <button class="btn" onclick="toggleSong('song1.mp3', '1. 《聖誕願望》及《歡呼高唱》（付經文）', this)">
+            <span>1. 《聖誕願望》及《歡呼高唱》（付經文）</span> <span>▶️</span>
         </button>
 
-        <button class="btn" onclick="toggleSong('song2.mp3', '2. 平安夜', this)">
-            <span>2. 平安夜</span> <span>▶️</span>
+        <button class="btn" onclick="toggleSong('song2.mp3', '2. 《Jingle Bells》', this)">
+            <span>2. 《Jingle Bells》</span> <span>▶️</span>
         </button>
 
-        <button class="btn" onclick="toggleSong('song3.mp3', '3. Jingle Bells', this)">
-            <span>3. Jingle Bells</span> <span>▶️</span>
-        </button>
-
-        <button class="btn" onclick="toggleSong('song4.mp3', '4. We wish You a Merry Christmas', this)">
-            <span>4. We wish You a Merry Christmas</span> <span>▶️</span>
+        <button class="btn" onclick="toggleSong('song3.mp3', '3. 《We wish You a Merry Christmas》', this)">
+            <span>3. 《We wish You a Merry Christmas》</span> <span>▶️</span>
         </button>
 
         <button class="btn stop-btn" onclick="stopAll()">
             ⏹️ 全部停止播放
         </button>
+
+        <!-- 下載歌詞 PDF 按鈕 -->
+        <a class="btn pdf-btn" href="lyrics.pdf" target="_blank" download="基督教聯合醫院平安夜報佳音_歌詞.pdf">
+            📄 下載歌詞 PDF
+        </a>
     </div>
 
     <div id="now-playing"></div>
@@ -100,16 +110,13 @@
         let currentBtn = null;
 
         function toggleSong(file, title, btnElement) {
-            // 如果按的是正在播放的同一首歌，就停止
             if (currentBtn === btnElement && !player.paused) {
                 stopAll();
                 return;
             }
 
-            // 重置所有按鈕樣式
             resetButtons();
 
-            // 設定新歌曲並播放
             player.src = file;
             player.play();
             
@@ -128,14 +135,13 @@
         }
 
         function resetButtons() {
-            const buttons = document.querySelectorAll('.btn:not(.stop-btn)');
+            const buttons = document.querySelectorAll('button.btn:not(.stop-btn)');
             buttons.forEach(btn => {
                 btn.classList.remove('playing');
                 btn.lastElementChild.textContent = '▶️';
             });
         }
 
-        // 歌曲播完自動重置按鈕
         player.onended = function() {
             resetButtons();
             statusText.textContent = '播放完畢';
